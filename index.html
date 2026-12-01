@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#f7f5f0" />
+  <meta name="description" content="장편소설을 차분하게 쓰고 관리하는 개인 작업실" />
+  <link rel="icon" href="./icon.svg" type="image/svg+xml" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="stylesheet" href="./style.css" />
+  <title>여백 — 나만의 소설 작업실</title>
+</head>
+<body>
+  <div class="app-shell" id="appShell">
+    <aside id="sidebar" class="sidebar">
+      <div class="brand"><div class="brand-mark">余</div><div><strong>여백</strong><span>나만의 소설 작업실</span></div></div>
+      <div class="project-control">
+        <label for="projectSelect">현재 작품</label>
+        <div class="project-row"><select id="projectSelect" aria-label="작품 선택"></select><button class="icon-button" id="addProject" aria-label="새 작품" title="새 작품">＋</button></div>
+      </div>
+      <nav class="section-nav" aria-label="작업 영역">
+        <button class="nav-button active" data-view="write"><span>✎</span> 집필실 <kbd>1</kbd></button>
+        <button class="nav-button" data-view="board"><span>▦</span> 장면 보관함 <kbd>2</kbd></button>
+        <button class="nav-button" data-view="bible"><span>☷</span> 인물·설정집 <kbd>3</kbd></button>
+        <button class="nav-button" data-view="ai"><span>✦</span> AI 편집실 <kbd>4</kbd></button>
+      </nav>
+      <div class="sidebar-divider"></div>
+      <div class="sidebar-heading"><span>원고 목록</span><button id="newSceneSide" class="tiny-button" title="새 장면 (Ctrl+Shift+N)">＋ 새 장면</button></div>
+      <input id="sceneSearch" class="search-box" placeholder="제목·본문 검색" aria-label="원고 검색" />
+      <div id="sceneList" class="scene-list" aria-label="장면 목록"></div>
+      <div class="sidebar-bottom"><button id="openSettings" class="ghost-button">⚙ 설정 · 백업</button></div>
+    </aside>
+
+    <main class="workspace">
+      <header class="topbar">
+        <div class="topbar-left"><button class="icon-button mobile-only" id="toggleMobileMenu" aria-label="메뉴">☰</button><button class="icon-button desktop-only" id="toggleSidebar" aria-label="목록 접기" title="목록 접기">☷</button><span class="breadcrumb" id="breadcrumb">수호와 지호 / 집필실</span></div>
+        <div class="topbar-right"><span class="sync-label" id="syncStatus" aria-live="polite"><span class="status-dot"></span> 기기에 저장됨</span><button id="saveNow" class="header-button" title="지금 동기화 (Ctrl+S)">↥ 저장</button><button id="focusToggle" class="icon-button" title="집중 모드">⛶</button></div>
+      </header>
+
+      <section id="writeView" class="view write-view">
+        <div class="editor-wrap"><div class="editor-toolbar"><div><span class="eyebrow">장면 원고</span><span class="separator-dot">·</span><span id="sceneStateLabel" class="soft-status">미분류 초고</span></div><div class="toolbar-actions"><button class="text-button" id="saveVersion" title="현재 내용을 이전 버전으로 남기기">◷ 버전 보관</button><button class="text-button" id="sceneOptions">⋯ 장면 설정</button></div></div>
+        <input id="sceneTitle" class="editor-title" placeholder="장면 제목 (없어도 괜찮아요)" aria-label="장면 제목" />
+        <div class="editor-info"><span id="sceneDate"></span><span>·</span><span id="wordCount">0자</span><span>·</span><span id="lineCount">0문단</span></div>
+        <textarea id="editor" class="manuscript" spellcheck="false" placeholder="떠오르는 장면부터 자유롭게 써보세요. 처음부터 순서대로 쓸 필요는 없어요." aria-label="소설 원고"></textarea>
+        <div class="editor-footer"><span>초고는 자유롭게. 원문은 요청 없이 고치지 않아요.</span><div><button id="historyButton" class="text-button">이전 버전</button><span id="editorStatus">자동 저장 켜짐</span></div></div>
+        </div>
+      </section>
+
+      <section id="boardView" class="view board-view" hidden><div class="content-header"><div><span class="eyebrow">SCENE LIBRARY</span><h1>장면 보관함</h1><p>떠오르는 순서대로 쓴 장면을 나중에 이야기 순서로 정리하세요.</p></div><button class="primary-button" id="newSceneBoard">＋ 새 장면</button></div><div class="board-toolbar"><div id="boardCounts"></div><span class="subtle">카드를 끌거나 ↑ ↓ 버튼으로 순서를 바꿀 수 있어요.</span></div><div id="boardList" class="board-list"></div></section>
+
+      <section id="bibleView" class="view bible-view" hidden><div class="content-header"><div><span class="eyebrow">STORY BIBLE</span><h1>인물·설정집</h1><p>확정된 설정과 검토 중인 아이디어를 구분해 보관해요.</p></div></div><div class="bible-sections"><div class="bible-panel"><div class="panel-heading"><h2>등장인물</h2><button id="addCharacter" class="tiny-button">＋ 인물</button></div><div id="charactersList" class="info-list"></div></div><div class="bible-panel"><div class="panel-heading"><h2>설정 · 복선 · 아이디어</h2><button id="addNote" class="tiny-button">＋ 기록</button></div><div id="notesList" class="info-list"></div></div></div></section>
+
+      <section id="aiView" class="view ai-view" hidden><div class="content-header"><div><span class="eyebrow">EDITOR'S DESK</span><h1>AI 편집실</h1><p>집필 중에는 간섭하지 않아요. 요청할 때만 원고를 검토할 수 있어요.</p></div></div><div class="ai-intro">이 버전은 AI API에 원고를 자동 전송하지 않아요. 원하는 분석을 선택하면 <strong>현재 장면과 요청문을 복사</strong>하여 ChatGPT 등에 붙여 넣을 수 있습니다.</div><div class="ai-grid"><button class="analysis-card" data-analysis="critique"><span class="analysis-icon">◎</span><strong>냉정한 비평</strong><small>문학성 · 인물 · 갈등 · 몰입도</small></button><button class="analysis-card" data-analysis="structure"><span class="analysis-icon">▦</span><strong>구조 분석</strong><small>인과관계 · 전환점 · 장면 역할</small></button><button class="analysis-card" data-analysis="consistency"><span class="analysis-icon">◫</span><strong>설정 일관성 점검</strong><small>확정/미정 구분 · 모순 기록</small></button><button class="analysis-card" data-analysis="revision"><span class="analysis-icon">✎</span><strong>퇴고 검토</strong><small>수정 방향 제시 · 직접 고치지 않기</small></button></div><div class="ai-note">※ 자동 분석이나 자동 첨삭 기능은 아직 연결하지 않았습니다. API 연동은 별도 단계이며, 연결 전에는 원고가 AI 서비스로 전송되지 않습니다.</div></section>
+    </main>
+    <nav class="mobile-nav" aria-label="모바일 메뉴"><button data-view="write" class="active">✎<span>집필</span></button><button data-view="board">▦<span>장면</span></button><button data-view="bible">☷<span>설정</span></button><button data-view="ai">✦<span>편집</span></button></nav>
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  </div>
+
+  <dialog id="modal" class="modal"><form method="dialog" id="modalForm"><div class="modal-header"><h2 id="modalTitle"></h2><button type="button" class="icon-button" id="modalClose" aria-label="닫기">✕</button></div><div id="modalContent"></div><div class="modal-footer" id="modalFooter"></div></form></dialog>
+  <input type="file" id="importFile" accept="application/json,.json" hidden />
+  <script src="./config.js"></script><script src="https://accounts.google.com/gsi/client" async defer></script>
+  <script src="./docx.js"></script><script src="./app.js"></script>
+</body>
+</html>
