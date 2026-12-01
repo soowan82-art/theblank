@@ -1,1 +1,65 @@
-<!doctype html><html lang="ko"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><title>여백 | 설치 안내</title><link rel="stylesheet" href="style.css"/><style>body{overflow:auto}.guide{max-width:800px;margin:50px auto;padding:30px}.guide h1{font:36px Georgia,serif}.guide h2{font-size:19px;margin:31px 0 10px}.guide p,.guide li{line-height:1.9;color:#717a70}.guide code{background:#e8ebe5;padding:2px 7px;border-radius:5px;overflow-wrap:anywhere}.guide a{color:#456e43}.guide .callout{margin:23px 0}.guide .step{border-bottom:1px solid var(--border);padding-bottom:20px}</style></head><body><article class="guide"><span class="eyebrow">YEОBAEK · SETUP GUIDE</span><h1>여백 사용 안내</h1><p>장편소설을 쓰는 데 집중할 수 있는 개인용 웹앱입니다. 별도 서버나 앱스 스크립트는 사용하지 않습니다.</p><div class="callout"><strong>먼저 확인</strong><br/>인터넷에 앱을 배포하지 않아도 원고 파일은 브라우저의 기기 저장소에 보관할 수 있습니다. 여러 기기에서 같은 원고를 보려면 HTTPS 웹주소에 앱을 배포하고 Google Drive 계정을 연결해야 합니다. HTML 파일을 컴퓨터에서 직접 여는 방식(file://)은 권장하지 않습니다.</div><section class="step"><h2>1. 웹앱 배포 — Cloudflare Pages</h2><ol><li><a href="https://dash.cloudflare.com/" target="_blank" rel="noreferrer">Cloudflare 대시보드</a>에 로그인합니다.</li><li><strong>Workers &amp; Pages → Create application → Drag and drop your files</strong>로 이동합니다. 메뉴 이름은 바뀔 수 있습니다.</li><li>받은 ZIP을 업로드하거나 ZIP을 풀어 모든 파일을 업로드해 배포합니다.</li><li>배포된 웹주소(예: <code>https://my-novel.pages.dev</code>)를 복사합니다.</li></ol><p>원고는 Cloudflare에 저장하지 않습니다. Cloudflare는 웹앱 화면 파일을 제공하는 용도로만 사용됩니다.</p></section><section class="step"><h2>2. Google OAuth 개인용 클라이언트 만들기</h2><ol><li><a href="https://console.cloud.google.com/auth/overview" target="_blank" rel="noreferrer">Google Cloud 인증 설정</a> 또는 <a href="https://console.cloud.google.com/" target="_blank" rel="noreferrer">Google Cloud 콘솔</a>을 엽니다.</li><li>개인 전용으로 만들 경우 Google의 <strong>Personal mode</strong>를 선택하는 방식을 권장합니다. Google 계정 하나만 인증할 수 있는 방식입니다. (사용 가능한 설정 화면은 계정과 콘솔 버전에 따라 달라질 수 있습니다.)</li><li><strong>Web application</strong> 유형 OAuth 클라이언트를 만들고 <strong>Authorized JavaScript origins</strong>에 위에서 복사한 웹주소의 출처만 등록합니다. 예: <code>https://my-novel.pages.dev</code> (뒤에 경로나 /를 붙이지 않음)</li><li>Google Cloud의 API 라이브러리에서 <strong>Google Drive API</strong>를 활성화합니다.</li><li>발급된 <strong>Client ID</strong>만 복사합니다. <strong>Client secret은 앱에 절대 넣지 마세요.</strong> 같은 ID를 여러 기기에서 매번 입력하기 번거로우면 ZIP 안의 <code>config.js</code>에 Client ID를 입력하고 웹앱을 다시 배포할 수 있습니다.</li></ol><p>개인용 모드는 구글의 공식 문서에 안내된 방식입니다. 일반 프로젝트를 이미 만들었다면 Personal mode로 바꿀 수 없을 수 있으므로 새 프로젝트를 생성해야 할 수 있습니다.</p></section><section class="step"><h2>3. 여백에서 드라이브 연결</h2><ol><li>배포된 여백 웹앱에 접속합니다.</li><li><strong>설정 · 백업 → Google OAuth 웹 클라이언트 ID</strong>에 발급된 Client ID를 입력합니다.</li><li><strong>구글 드라이브 연결</strong>을 눌러 자신의 계정을 선택하고 권한을 승인합니다.</li><li>구글 드라이브에 <code>나의 소설 작업실</code> 폴더와 <code>studio-data.json</code> 파일이 만들어집니다.</li><li>휴대폰이나 태블릿에서도 같은 웹주소로 열고, 같은 Google 계정으로 드라이브 연결을 누르면 원고가 동기화됩니다.</li></ol></section><section class="step"><h2>4. 데이터 보관 · 주의할 점</h2><ul><li>원고를 입력하면 기기에 자동 저장하고, 드라이브에 연결되어 있으면 약 5초 후 동기화를 시도합니다.</li><li>브라우저 캐시/사이트 데이터를 삭제하면 <strong>미동기화된 기기 원고</strong>는 사라질 수 있습니다. 수시로 <strong>전체 작업실 JSON 백업</strong>을 받아 주세요.</li><li>같은 원고를 여러 기기에서 동시에 수정하는 것은 피하세요. 충돌 시 자동 덮어쓰지 않고 백업·복원 선택지를 보여 줍니다. 단, 아주 짧은 동시 업데이트 사이에는 경합 가능성이 있습니다.</li><li>브라우저 로그인 토큰이 만료되면 드라이브를 다시 연결해야 합니다. 연결이 끊겨도 글은 기기에 계속 저장됩니다.</li><li>드라이브 저장 파일은 하나의 작업실 JSON입니다. 여러 작품과 장면, 인물, 설정을 포함합니다. 장면별 파일이 따로 생기는 방식은 아닙니다.</li><li>원고는 <strong>DOCX / TXT</strong>로 내보내며, 전체 기록은 <strong>JSON</strong>으로 백업합니다.</li><li>AI 편집실은 현재 분석 요청문 복사 기능만 제공합니다. <strong>AI에 원고를 자동 전송하지 않습니다.</strong></li><li>공개 URL이더라도 앱의 Google OAuth는 개인 계정만 허용하도록 제한할 수 있습니다. 그러나 웹앱 코드와 정적 화면은 공개적으로 접근 가능하므로 비밀 키나 실제 비밀번호를 HTML에 넣지 마세요.</li></ul></section><p><a href="./index.html">← 작업실로 돌아가기</a></p></article></body></html>
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>여백 설치 안내</title><link rel="stylesheet" href="./style.css"><style>body{height:auto;overflow:auto}.guide{max-width:850px;margin:36px auto;padding:25px}.guide h1{font:32px Georgia,serif}.guide a{color:#536b4b}.guide pre{white-space:pre-wrap;line-height:1.85;font-family:inherit;font-size:14px;color:var(--ink);word-break:keep-all}.guide .back{display:inline-block;padding:12px 17px;border-radius:9px;background:var(--accent);color:white;text-decoration:none}</style></head><body><article class="guide"><h1>여백 v2 설치 · 사용 안내</h1><a class="back" href="./index.html">← 집필실로 돌아가기</a><pre># 여백 v2 — GitHub Pages 설치형 웹앱(PWA)
+
+**개인용 장편소설 집필실**. Google Apps Script 없이 웹브라우저에서 작동합니다. GitHub Pages에는 앱 코드만 올리고, 원고는 각 기기의 브라우저 저장소(IndexedDB) 및 연결한 개인 Google Drive에 보관합니다.
+
+&gt; [!IMPORTANT]
+&gt; **GitHub 공개 저장소에 소설 원고나 인물 설정, JSON 백업을 업로드하지 마세요.** 기존 v1 소스코드에는 특정 작품의 인물 설정이 기본 데이터로 들어 있었습니다. 그 파일을 이미 공개 저장소에 업로드했다면, 새 버전으로 덮어써도 과거 커밋 기록에서 원래 내용이 보일 수 있습니다. 중요한 미발표 원고의 노출이 걱정된다면 공개 이력이 없는 새 저장소로 시작하는 것이 안전합니다.
+
+## 1. GitHub Pages에 배포하기
+
+1. GitHub에서 새 저장소를 만들거나 기존 저장소를 열어 주세요. GitHub Free로 Pages를 쓰려면 보통 **Public** 저장소를 사용합니다.
+2. 이 압축파일을 풀고 **파일들을 저장소의 최상위(root)** 로 업로드하세요. ZIP 파일 자체를 올리거나 `yeobaek-v2-github` 폴더를 통째로 넣는 방식이 아닙니다.
+3. `index.html`, `app.js`, `style.css`, `manifest.webmanifest`, `sw.js`, PNG 아이콘과 `config.js`가 같은 폴더에 있어야 합니다. `.nojekyll`도 있으면 좋습니다.
+4. 저장소 → **Settings → Pages → Build and deployment → Source: Deploy from a branch → Branch: main → /(root) → Save**.
+5. Pages가 제공하는 HTTPS 주소를 엽니다. 일반적인 주소는 `https://사용자명.github.io/저장소명/`입니다.
+6. 업데이트 후 이전 화면이 보이면 페이지를 새로고침하고, 오래된 설치 앱은 종료 후 다시 실행하세요. 오프라인 캐시 업데이트에는 연결이 필요할 수 있습니다.
+
+## 2. 여러 기기에 앱처럼 설치하기
+
+- **갤럭시/안드로이드 Chrome:** 배포된 주소 열기 → 오른쪽 위 **⋮ → 앱 설치** 또는 **홈 화면에 추가**.
+- **Windows Chrome/Edge:** 배포된 주소 열기 → 주소창의 설치 아이콘 또는 **⋮ → 앱 설치**.
+- **기타 태블릿:** 지원 브라우저의 홈 화면 추가/앱 설치 메뉴 활용.
+
+페이지 오른쪽 상단의 **↓ 설치** 버튼도 사용할 수 있습니다. 브라우저가 설치 대화상자를 제공하지 않으면 단계별 안내가 열립니다.
+
+설치는 **기기마다 각각** 해야 합니다. 앱이 설치되었다고 해서 원고가 기기 사이에 자동 복사되는 것은 아닙니다.
+
+## 3. 개인 Google Drive에 원고 동기화하기
+
+1. https://console.cloud.google.com 에서 프로젝트를 만듭니다.
+2. **Google Drive API**를 활성화합니다.
+3. Google Auth Platform 인증 동의 화면을 구성합니다. 개인용 모드를 사용할 수 있으면 활용하고, 그렇지 않다면 본인 계정을 테스트 사용자로 등록하는 등 화면의 지시에 따릅니다.
+4. **OAuth Client ID → 웹 애플리케이션**을 만듭니다.
+5. **Authorized JavaScript origins**에 `https://사용자명.github.io`를 추가합니다. **저장소 경로 `/저장소명/`은 붙이지 않습니다.** (`https`만, 끝에 슬래시 없이.)
+6. 웹앱의 **설정 · 백업 → Google OAuth 웹 클라이언트 ID**에 발급된 ID를 입력하고 **구글 드라이브 연결**을 누릅니다. Client secret은 입력하지 마세요.
+7. 다른 기기에서도 **같은 앱 주소 / 같은 Google 계정**으로 로그인합니다.
+8. 상단 상태가 **드라이브 동기화됨**으로 표시되는지 반드시 확인합니다. 첫 연결 시 기기/드라이브 내용이 다르면 충돌 안내에서 선택해야 합니다.
+
+구글 연결 전에는 원고가 **현재 기기에만** 저장됩니다. 자동 저장과 클라우드 동기화는 별개의 기능입니다.
+
+## 4. 사용법
+
+- **집필실:** 제목이 없어도 바로 입력. 자동 로컬 저장, 집중 모드, 수동 버전 보관.
+- **장면 보관함:** 장면을 순서 없이 작성하고 이동.
+- **인물·설정집:** 미정/검토 중/확정 상태로 기록.
+- **AI 편집실:** 원고를 자동 전송하지 않고, 선택한 장면의 분석 요청문만 복사.
+- **설정 · 백업:** DOCX/TXT 내보내기, 전체 JSON 백업/복원, Google Drive 연결.
+
+**단축키:** `Ctrl/Cmd+S` 기기 저장/동기화, `Ctrl/Cmd+Shift+N` 새 장면, `Alt+1~4` 화면 변경.
+
+## 5. 개인정보 및 원고 안전
+
+- GitHub Pages는 **앱을 공개 배포**합니다. 접속 주소를 아는 누구나 앱 화면을 열 수 있지만, Google 계정이 승인되지 않으면 그 사람의 브라우저에서 본인의 원고를 읽을 수 없습니다.
+- 원고 데이터는 브라우저에 저장되고, 사용자가 구글 연결을 승인한 경우에만 Google Drive API를 통해 전송됩니다.
+- OAuth 웹 클라이언트 ID는 비밀키가 아닙니다. **Client secret, API 비밀키, 사용자 액세스 토큰은 소스코드나 GitHub에 넣으면 안 됩니다.**
+- 원고 분실에 대비해 JSON 백업을 주기적으로 내려받으세요. 브라우저 데이터를 삭제하면 동기화되지 않은 기기 원고가 사라집니다.
+- 두 기기에서 동시에 작성하지 않는 것을 권장합니다. 원격 수정 시간이 다르면 충돌 확인을 요구하지만 원자적 잠금은 지원하지 않습니다.
+- 오프라인에서도 캐시가 남은 경우 앱 실행과 기기 저장은 가능하지만, 드라이브 동기화는 온라인에서만 됩니다.
+- 본 앱은 아직 Google OAuth/Drive 실계정 연동에 대한 end-to-end 테스트를 통과했다고 표시할 수 없습니다. 본격 집필 전 짧은 테스트 원고로 양방향 동기화를 검증하세요.
+
+## 확인할 공식 설명서
+
+- GitHub Pages: https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site
+- PWA 설치 요건: https://developer.chrome.com/docs/capabilities/web-apis/installability
+- Google 웹 OAuth: https://developers.google.com/identity/oauth2/web/guides/overview
+</pre></article></body></html>
