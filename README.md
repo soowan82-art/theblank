@@ -1,4 +1,4 @@
-# 여백 v2 — GitHub Pages 설치형 웹앱(PWA)
+# 여백 v3 — GitHub Pages 설치형 웹앱(PWA)
 
 **개인용 장편소설 집필실**. Google Apps Script 없이 웹브라우저에서 작동합니다. GitHub Pages에는 앱 코드만 올리고, 원고는 각 기기의 브라우저 저장소(IndexedDB) 및 연결한 개인 Google Drive에 보관합니다.
 
@@ -8,7 +8,7 @@
 ## 1. GitHub Pages에 배포하기
 
 1. GitHub에서 새 저장소를 만들거나 기존 저장소를 열어 주세요. GitHub Free로 Pages를 쓰려면 보통 **Public** 저장소를 사용합니다.
-2. 이 압축파일을 풀고 **파일들을 저장소의 최상위(root)** 로 업로드하세요. ZIP 파일 자체를 올리거나 `yeobaek-v2-github` 폴더를 통째로 넣는 방식이 아닙니다.
+2. 이 압축파일을 풀고 **파일들을 저장소의 최상위(root)** 로 업로드하세요. ZIP 파일 자체를 올리거나 `yeobaek-v3-quick` 폴더를 통째로 넣는 방식이 아닙니다.
 3. `index.html`, `app.js`, `style.css`, `manifest.webmanifest`, `sw.js`, PNG 아이콘과 `config.js`가 같은 폴더에 있어야 합니다. `.nojekyll`도 있으면 좋습니다.
 4. 저장소 → **Settings → Pages → Build and deployment → Source: Deploy from a branch → Branch: main → /(root) → Save**.
 5. Pages가 제공하는 HTTPS 주소를 엽니다. 일반적인 주소는 `https://사용자명.github.io/저장소명/`입니다.
@@ -37,7 +37,26 @@
 
 구글 연결 전에는 원고가 **현재 기기에만** 저장됩니다. 자동 저장과 클라우드 동기화는 별개의 기능입니다.
 
-## 4. 사용법
+## 4. 바로바로 쓰는 빠른 입력 (v3)
+
+**PC:** 상단 또는 왼쪽 **+ 빠른 입력** 클릭, 또는 `Ctrl/Cmd+K`.
+
+**휴대폰:** 화면 오른쪽 아래 **+ 빠른 입력** 버튼.
+
+입력만 하면 키워드·문장 형태를 보고 자동으로 보관 위치를 추천합니다. **내용을 입력한 뒤 바로 저장**을 누르면 끝입니다.
+
+- `장면: 도서관에서 만난 날` → 새 장면으로 저장
+- `대사: “왜 그랬어?”` → 새 장면으로 저장
+- `인물: 민지` + 설명 → 해당 인물 정보에 기록(이름이 없으면 새 인물 추가)
+- `복선: 오래된 사진` → 복선 기록(미정)
+- `설정: 학교의 규칙` → 설정 기록(미정)
+- 분류가 애매한 짧은 메모 → **아이디어(미정)** 기록
+
+분류는 **규칙 기반의 추정**이며 AI가 원고를 읽고 의미를 이해하는 자동 분류는 아닙니다. 제시된 **저장 위치**를 직접 바꿀 수 있고, 실제 저장 전에 추천 분류를 확인할 수 있습니다. 모든 원문은 **작성한 그대로** 보존됩니다. `Ctrl/Cmd+Enter`로 바로 저장할 수 있으며, **저장하고 계속 입력**을 선택하면 대화 상자를 닫지 않고 여러 아이디어를 연속 기록할 수 있어요.
+
+**작품명 즉시 변경:** 왼쪽 작품 선택란의 **✎**, 또는 상단 작품 제목을 누르면 됩니다. 기존 원고와 설정은 바뀌지 않아요.
+
+## 5. 사용법
 
 - **집필실:** 제목이 없어도 바로 입력. 자동 로컬 저장, 집중 모드, 수동 버전 보관.
 - **장면 보관함:** 장면을 순서 없이 작성하고 이동.
@@ -45,9 +64,9 @@
 - **AI 편집실:** 원고를 자동 전송하지 않고, 선택한 장면의 분석 요청문만 복사.
 - **설정 · 백업:** DOCX/TXT 내보내기, 전체 JSON 백업/복원, Google Drive 연결.
 
-**단축키:** `Ctrl/Cmd+S` 기기 저장/동기화, `Ctrl/Cmd+Shift+N` 새 장면, `Alt+1~4` 화면 변경.
+**단축키:** `Ctrl/Cmd+K` 빠른 입력, `Ctrl/Cmd+Enter` 빠른 입력 저장, `Ctrl/Cmd+S` 기기 저장/동기화, `Ctrl/Cmd+Shift+N` 새 장면, `Alt+1~4` 화면 변경.
 
-## 5. 개인정보 및 원고 안전
+## 6. 개인정보 및 원고 안전
 
 - GitHub Pages는 **앱을 공개 배포**합니다. 접속 주소를 아는 누구나 앱 화면을 열 수 있지만, Google 계정이 승인되지 않으면 그 사람의 브라우저에서 본인의 원고를 읽을 수 없습니다.
 - 원고 데이터는 브라우저에 저장되고, 사용자가 구글 연결을 승인한 경우에만 Google Drive API를 통해 전송됩니다.
@@ -57,8 +76,14 @@
 - 오프라인에서도 캐시가 남은 경우 앱 실행과 기기 저장은 가능하지만, 드라이브 동기화는 온라인에서만 됩니다.
 - 본 앱은 아직 Google OAuth/Drive 실계정 연동에 대한 end-to-end 테스트를 통과했다고 표시할 수 없습니다. 본격 집필 전 짧은 테스트 원고로 양방향 동기화를 검증하세요.
 
-## 확인할 공식 설명서
+## 7. 확인할 공식 설명서
 
 - GitHub Pages: https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site
 - PWA 설치 요건: https://developer.chrome.com/docs/capabilities/web-apis/installability
 - Google 웹 OAuth: https://developers.google.com/identity/oauth2/web/guides/overview
+
+## 업데이트 주의
+
+이 버전은 기존 v2의 데이터 구조(`yeobaek-studio` IndexedDB)를 유지하므로 **같은 GitHub Pages 주소에서 교체하면** 브라우저에 남아 있던 원고를 계속 읽을 수 있도록 구성했습니다. 다만 교체 전 **설정 · 백업 → 전체 작업실 JSON 백업**을 받아 두세요. 새로운 주소로 앱을 설치하면 원고는 자동으로 옮겨지지 않으며, Google Drive 동기화나 JSON 복원 작업이 필요합니다.
+
+이번 버전에서 자동 분류는 **브라우저에서 수행되며 외부 AI로 원고를 전송하지 않습니다.** Google Drive 계정을 연결한 경우에만 앱의 클라우드 업로드가 동작합니다. 실제 Google OAuth/Drive 연동은 개인 환경에서 별도 검증이 필요합니다.
